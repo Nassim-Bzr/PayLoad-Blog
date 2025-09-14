@@ -1,0 +1,145 @@
+.companyInfoContainer {
+  margin: 2rem 0;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.companyInfoCard {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 24px;
+  background-color: #f9f9f9;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  &.backgroundColorWhite {
+    background-color: #ffffff;
+  }
+
+  &.backgroundColorLightGray {
+    background-color: #f9f9f9;
+  }
+
+  &.backgroundColorBeige {
+    background-color: #fef3c7;
+  }
+
+  &.borderColorGray {
+    border-color: #e5e7eb;
+  }
+
+  &.borderColorPurple {
+    border-color: #c4b5fd;
+  }
+
+  &.borderColorBlue {
+    border-color: #93c5fd;
+  }
+}
+
+.header {
+  display: none; /* Cache le header avec l'icône pour correspondre au design */
+}
+
+.logoSection {
+  margin-bottom: 32px;
+  text-align: left;
+}
+
+.logoContainer {
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.logoFrame {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.logo {
+  object-fit: contain;
+  max-height: 40px;
+  width: auto;
+}
+
+.companyName {
+  text-align: left;
+  margin-top: 8px;
+}
+
+.companyTitle {
+  font-size: 24px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+
+.companyTagline {
+  font-size: 14px;
+  color: #111827;
+  font-style: italic;
+  font-weight: 400;
+  margin: 0;
+}
+
+.infoGrid {
+  display: block; /* Layout simple en colonne unique comme dans le design */
+}
+
+.aboutSection {
+  margin-bottom: 24px;
+}
+
+.infoCard {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  margin-bottom: 24px;
+}
+
+.sectionTitle {
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 8px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.sectionBullet {
+  display: none; /* Pas de bullets dans le design cible */
+}
+
+.sectionContent {
+  color: #111827;
+  line-height: 1.5;
+  font-size: 14px;
+  margin: 0;
+
+  &.aboutContent {
+    font-size: 14px;
+  }
+}
+
+.entropySection {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  border: none;
+  margin-bottom: 0;
+}
+
+.entropyProduct {
+  display: inline;
+  background-color: transparent;
+  color: #111827;
+  padding: 0;
+  border-radius: 0;
+  font-weight: 400;
+  font-size: 14px;
+}
+

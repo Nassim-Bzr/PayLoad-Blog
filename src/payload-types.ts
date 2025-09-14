@@ -69,6 +69,7 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
+    posts: Post;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
@@ -77,12 +78,13 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    posts: PostsSelect<false> | PostsSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
     'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
   };
   db: {
-    defaultIDType: string;
+    defaultIDType: number;
   };
   globals: {};
   globalsSelect: {};
@@ -118,7 +120,9 @@ export interface UserAuthOperations {
  * via the `definition` "users".
  */
 export interface User {
-  id: string;
+  id: number;
+  name?: string | null;
+  role?: ('admin' | 'author') | null;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -142,8 +146,8 @@ export interface User {
  * via the `definition` "media".
  */
 export interface Media {
-  id: string;
-  alt: string;
+  id: number;
+  alt?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -158,23 +162,135 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts".
+ */
+export interface Post {
+  id: number;
+  title: string;
+  status?: ('draft' | 'published') | null;
+  content: {
+    root: {
+      type: string;
+      children: {
+        type: string;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  coverImage?: (number | null) | Media;
+  author: number | User;
+  publishedAt?: string | null;
+  layout?:
+    | (
+        | {
+            label: string;
+            url: string;
+            style?: ('primary' | 'secondary') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'buttonCTA';
+          }
+        | {
+            /**
+             * Texte affiché au-dessus du champ de recherche
+             */
+            searchLabel?: string | null;
+            /**
+             * Texte d'aide affiché dans le champ
+             */
+            placeholder?: string | null;
+            /**
+             * Cocher pour afficher le bouton de recherche
+             */
+            showButton?: boolean | null;
+            /**
+             * Choisir le comportement lors de la recherche
+             */
+            searchType?: ('navigate' | 'realtime') | null;
+            /**
+             * Options pour personnaliser l'apparence
+             */
+            customStyles?: {
+              width?: ('small' | 'medium' | 'large' | 'full') | null;
+              alignment?: ('left' | 'center' | 'right') | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'searchBlock';
+          }
+        | {
+            quote: string;
+            author?: string | null;
+            role?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'clientQuote';
+          }
+        | {
+            companyName: string;
+            /**
+             * Ex: "bâtisseurs d'avenir"
+             */
+            companyTagline?: string | null;
+            /**
+             * Logo de l'entreprise (optionnel)
+             */
+            companyLogo?: (number | null) | Media;
+            /**
+             * Description de l'entreprise et de ses activités
+             */
+            aboutCompany: string;
+            /**
+             * Ex: "Ingénierie et conseil en bâtiment, transports, énergie et environnement"
+             */
+            activitySector: string;
+            companySize: 'tpe' | 'pme' | 'eti' | 'large';
+            /**
+             * Ex: "Fluidity", "Autre produit Entropy"
+             */
+            entropyProduct?: string | null;
+            customStyles?: {
+              backgroundColor?: ('white' | 'light-gray' | 'beige') | null;
+              borderColor?: ('gray' | 'purple' | 'blue') | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'companyInfo';
+          }
+      )[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-locked-documents".
  */
 export interface PayloadLockedDocument {
-  id: string;
+  id: number;
   document?:
     | ({
         relationTo: 'users';
-        value: string | User;
+        value: number | User;
       } | null)
     | ({
         relationTo: 'media';
-        value: string | Media;
+        value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'posts';
+        value: number | Post;
       } | null);
   globalSlug?: string | null;
   user: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   };
   updatedAt: string;
   createdAt: string;
@@ -184,10 +300,10 @@ export interface PayloadLockedDocument {
  * via the `definition` "payload-preferences".
  */
 export interface PayloadPreference {
-  id: string;
+  id: number;
   user: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   };
   key?: string | null;
   value?:
@@ -207,7 +323,7 @@ export interface PayloadPreference {
  * via the `definition` "payload-migrations".
  */
 export interface PayloadMigration {
-  id: string;
+  id: number;
   name?: string | null;
   batch?: number | null;
   updatedAt: string;
@@ -218,6 +334,8 @@ export interface PayloadMigration {
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
+  name?: T;
+  role?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;
@@ -252,6 +370,77 @@ export interface MediaSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts_select".
+ */
+export interface PostsSelect<T extends boolean = true> {
+  title?: T;
+  status?: T;
+  content?: T;
+  coverImage?: T;
+  author?: T;
+  publishedAt?: T;
+  layout?:
+    | T
+    | {
+        buttonCTA?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              style?: T;
+              id?: T;
+              blockName?: T;
+            };
+        searchBlock?:
+          | T
+          | {
+              searchLabel?: T;
+              placeholder?: T;
+              showButton?: T;
+              searchType?: T;
+              customStyles?:
+                | T
+                | {
+                    width?: T;
+                    alignment?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        clientQuote?:
+          | T
+          | {
+              quote?: T;
+              author?: T;
+              role?: T;
+              id?: T;
+              blockName?: T;
+            };
+        companyInfo?:
+          | T
+          | {
+              companyName?: T;
+              companyTagline?: T;
+              companyLogo?: T;
+              aboutCompany?: T;
+              activitySector?: T;
+              companySize?: T;
+              entropyProduct?: T;
+              customStyles?:
+                | T
+                | {
+                    backgroundColor?: T;
+                    borderColor?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+      };
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
